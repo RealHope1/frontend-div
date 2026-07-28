@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atelier Frame Studio</title>
+    <meta
+      name="description"
+      content="A refined frame boutique with custom sizing, shape selection, and WhatsApp checkout."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a href="#home" class="brand">
+          <span class="brand-mark">✦</span>
+          <span>Atelier Frame</span>
+        </a>
+        <nav class="topnav">
+          <a href="#collection">Collections</a>
+          <a href="#custom">Custom Framing</a>
+          <a href="#about">Our Story</a>
+        </nav>
+        <button class="ghost-btn" id="openCartBtn" type="button">
+          Cart <span id="cartCount">0</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="hero" id="home">
+          <div class="hero-copy">
+            <p class="eyebrow">Hand-finished framing • bespoke art delivery</p>
+            <h1>Curated frames for heirlooms, prints, and modern art.</h1>
+            <p class="hero-text">
+              Build your ideal frame with luxury materials, custom sizes, and instant WhatsApp ordering.
+            </p>
+            <div class="hero-actions">
+              <a href="#collection" class="btn btn-primary">Explore collections</a>
+              <a href="#custom" class="btn btn-secondary">Custom framing</a>
+            </div>
+            <div class="hero-stats">
+              <div>
+                <strong>6+</strong>
+                <span>premium finishes</span>
+              </div>
+              <div>
+                <strong>A5–A1</strong>
+                <span>paper sizes</span>
+              </div>
+              <div>
+                <strong>24h</strong>
+                <span>preview support</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-media">
+            <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-painting-with-gold-and-dark-cream-12075-large.mp4" type="video/mp4" />
+            </video>
+            <div class="media-card">
+              <p>Featured this week</p>
+              <h3>Gallery Wall Edit</h3>
+              <span>Oval + walnut + gold liner</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="collection">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Featured collections</p>
+              <h2>Timeless frames with sculptural presence.</h2>
+            </div>
+            <a href="#custom" class="text-link">Need a custom order?</a>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </section>
+
+        <section class="section split-section" id="about">
+          <article class="panel">
+            <p class="eyebrow">Why clients love Atelier</p>
+            <h3>Classic style, tailored to your artwork.</h3>
+            <p>
+              Every frame is assembled with archival materials, refined borders, and clear guidance for size,
+              shape, and finish.
+            </p>
+            <ul class="feature-list">
+              <li>Premium wood, metal, acrylic, and border finishes</li>
+              <li>Custom sizing for prints, portraits, and statement pieces</li>
+              <li>Instant quoting and quick WhatsApp fulfillment</li>
+            </ul>
+          </article>
+          <article class="panel panel-graphic">
+            <div class="graphic-card">
+              <span>Editorial design</span>
+              <h4>Frame your story with calm, lasting luxury.</h4>
+            </div>
+          </article>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Client notes</p>
+              <h2>Trusted by collectors, creatives, and interior designers.</h2>
+            </div>
+          </div>
+          <div class="testimonial-grid">
+            <article class="testimonial-card">
+              <p>“The finish felt gallery-grade. The size and shape options made it easy to order exactly what I needed.”</p>
+              <strong>— Sofia A.</strong>
+            </article>
+            <article class="testimonial-card">
+              <p>“The process felt elegant from the beginning. I appreciated the WhatsApp flow and the polished recommendations.”</p>
+              <strong>— Daniel M.</strong>
+            </article>
+            <article class="testimonial-card">
+              <p>“Every piece feels curated. Our studio now uses Atelier Frame for all our client gift pieces.”</p>
+              <strong>— Amira K.</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="section custom-section" id="custom">
+          <div class="custom-copy">
+            <p class="eyebrow">Bespoke service</p>
+            <h2>Need something more personal?</h2>
+            <p>
+              Upload your artwork, share your dimensions, and we will help you build a one-of-a-kind framing concept
+              with the perfect finish.
+            </p>
+            <a href="#checkoutModal" class="btn btn-primary" id="customOrderBtn">Start a custom order</a>
+          </div>
+          <div class="gallery-preview">
+            <div class="gallery-card large"></div>
+            <div class="gallery-card"></div>
+            <div class="gallery-card"></div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+        <div class="cart-header">
+          <div>
+            <p class="eyebrow">Your selection</p>
+            <h3>Order summary</h3>
+          </div>
+          <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Close cart">×</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+          <div class="cart-total">
+            <span>Total</span>
+            <strong id="cartTotal">$0.00</strong>
+          </div>
+          <button class="btn btn-primary" id="checkoutBtn" type="button">Send to WhatsApp</button>
+        </div>
+      </aside>
+
+      <div class="overlay" id="overlay" hidden></div>
+
+      <div class="modal" id="checkoutModal" aria-hidden="true">
+        <div class="modal-card">
+          <div class="modal-header">
+            <div>
+              <p class="eyebrow">WhatsApp checkout</p>
+              <h3>Complete your order</h3>
+            </div>
+            <button class="icon-btn" id="closeModalBtn" type="button" aria-label="Close checkout">×</button>
+          </div>
+          <form id="checkoutForm">
+            <label>
+              Full name
+              <input type="text" name="name" required placeholder="Jordan Ellis" />
+            </label>
+            <label>
+              Phone number
+              <input type="tel" name="phone" required placeholder="+1 555 123 4567" />
+            </label>
+            <label>
+              Delivery address
+              <textarea name="address" rows="3" required placeholder="Suite, building, landmark, city"></textarea>
+            </label>
+            <label>
+              Special instructions
+              <textarea name="notes" rows="3" placeholder="Gift wrap, keeping the frame unglazed, etc."></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Send to WhatsApp</button>
+          </form>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <p>Atelier Frame Studio • Crafted for collectors, homes, and modern interiors.</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
